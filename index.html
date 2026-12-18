@@ -183,6 +183,24 @@
     .hero-card p { margin: 4px 0 0; color: var(--muted); font-size: .82rem; }
     .hero-card-bottom { display: flex; justify-content: space-between; gap: 12px; color: var(--quiet); font: .64rem var(--mono); }
     .hero-card-bottom span:last-child { color: var(--lime); }
+    .profile-block { display: flex; align-items: center; gap: 14px; }
+    .profile-photo {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      flex: 0 0 76px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(195, 255, 88, .42);
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(197, 154, 255, .24), rgba(195, 255, 88, .1));
+      color: var(--lime);
+      font: 700 1.15rem var(--mono);
+      box-shadow: 0 0 0 6px rgba(195, 255, 88, .035);
+    }
+    .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-details strong { font-size: 1.15rem; }
+    .profile-details p { margin: 3px 0 0; color: var(--muted); font-size: .76rem; }
 
     .quick-facts {
       display: grid;
@@ -245,6 +263,27 @@
       color: var(--card-accent);
       font: 700 .78rem var(--mono);
     }
+    .logo-badge {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--card-accent) 42%, transparent);
+      border-radius: 10px;
+      background: rgba(255,255,255,.94);
+    }
+    .logo-badge img { display: block; width: 28px; height: 28px; object-fit: contain; }
+    .logo-badge .logo-fallback { color: #24202b; font: 800 .67rem var(--mono); }
+    .logo-badge img + .logo-fallback { display: none; }
+    .logo-badge[data-brand="flstudio"],
+    .logo-badge[data-brand="coddy"] { background: linear-gradient(145deg, #34264a, #17111f); }
+    .logo-badge[data-brand="flstudio"] .logo-fallback { color: #ff9a42; }
+    .logo-badge[data-brand="coddy"] .logo-fallback { color: var(--lime); }
+    .logo-badge[data-brand="metasploit"] .logo-fallback { color: #1d5ca6; }
+    .logo-badge[data-brand="libreoffice"] .logo-fallback { color: #1c6a9c; }
+    .logo-badge[data-brand="linux"] .logo-fallback { color: #333; }
+    .logo-badge[data-brand="windows"] .logo-fallback { color: #0078d4; }
     .tilt-card h3 { margin: 0 0 7px; font-size: 1.08rem; letter-spacing: -.035em; }
     .tilt-card p { margin: 0; color: var(--muted); font-size: .78rem; }
     .card-foot {
@@ -355,12 +394,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="levkosmin home">levkosmin<span>.</span></a>
+      <a class="brand" href="#top" aria-label="levkosmin home"><span id="nav-name">levkosmin</span><span>.</span></a>
       <div class="nav-links">
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
+        <a href="#tools">Tools</a>
         <a href="#approach">Approach</a>
         <a href="#languages">Languages</a>
+        <a href="#certificates">Certificates</a>
       </div>
     </nav>
   </header>
@@ -381,7 +422,16 @@
           </div>
         </div>
         <aside class="hero-card tilt-card" aria-label="Profile snapshot">
-          <span class="hero-card-label">PROFILE SNAPSHOT</span>
+          <span class="hero-card-label">PROFILE</span>
+          <div class="profile-block">
+            <div class="profile-photo" id="profile-photo" aria-label="Profile photo placeholder">
+              <span id="profile-initials" aria-hidden="true">LK</span>
+            </div>
+            <div class="profile-details">
+              <strong id="profile-name">levkosmin</strong>
+              <p>Software developer</p>
+            </div>
+          </div>
           <div>
             <strong>Ideas into systems.</strong>
             <p>Language bridging · thoughtful abstractions · FLAXWARE</p>
@@ -452,21 +502,39 @@
           <p class="section-intro">A quick scan of the languages I work with. Each card is independent and easy to update.</p>
         </div>
         <div class="grid" aria-label="Programming language skills">
-          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">SYSTEMS</span><span class="card-symbol" aria-hidden="true">Rs</span></div><h3>Rust</h3><p>Systems programming, with an eye for safe and expressive abstractions.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
-          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">SYSTEMS</span><span class="card-symbol" aria-hidden="true">C</span></div><h3>C</h3><p>Low-level fundamentals and direct control over how software behaves.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
-          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">SYSTEMS</span><span class="card-symbol" aria-hidden="true">C++</span></div><h3>C++</h3><p>Object-oriented design and flexible abstractions for complex software.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
-          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">GENERAL PURPOSE</span><span class="card-symbol" aria-hidden="true">Py</span></div><h3>Python</h3><p>Expressive scripting and rapid development across a range of tasks.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
-          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">AUTOMATION</span><span class="card-symbol" aria-hidden="true">&gt;_</span></div><h3>Bash</h3><p>Shell workflows, automation, and practical command-line tooling.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
-          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">WEB</span><span class="card-symbol" aria-hidden="true">&lt;/&gt;</span></div><h3>HTML</h3><p>Semantic structure and accessible foundations for the web.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
-          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">WEB</span><span class="card-symbol" aria-hidden="true">{ }</span></div><h3>CSS</h3><p>Responsive layouts, visual systems, and interactive presentation.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
+          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">SYSTEMS</span><span class="logo-badge" data-brand="rust"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" alt="" loading="lazy"><span class="logo-fallback">Rs</span></span></div><h3>Rust</h3><p>Systems programming, with an eye for safe and expressive abstractions.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
+          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">SYSTEMS</span><span class="logo-badge" data-brand="c"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="" loading="lazy"><span class="logo-fallback">C</span></span></div><h3>C</h3><p>Low-level fundamentals and direct control over how software behaves.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
+          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">SYSTEMS</span><span class="logo-badge" data-brand="cpp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy"><span class="logo-fallback">C++</span></span></div><h3>C++</h3><p>Object-oriented design and flexible abstractions for complex software.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
+          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">GENERAL PURPOSE</span><span class="logo-badge" data-brand="python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy"><span class="logo-fallback">Py</span></span></div><h3>Python</h3><p>Expressive scripting and rapid development across a range of tasks.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
+          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">AUTOMATION</span><span class="logo-badge" data-brand="bash"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="" loading="lazy"><span class="logo-fallback">$_</span></span></div><h3>Bash</h3><p>Shell workflows, automation, and practical command-line tooling.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
+          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">WEB</span><span class="logo-badge" data-brand="html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy"><span class="logo-fallback">5</span></span></div><h3>HTML</h3><p>Semantic structure and accessible foundations for the web.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
+          <article class="tilt-card skill-card"><div class="card-inner"><div class="card-top"><span class="card-index">WEB</span><span class="logo-badge" data-brand="css"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy"><span class="logo-fallback">3</span></span></div><h3>CSS</h3><p>Responsive layouts, visual systems, and interactive presentation.</p><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
         </div>
         <p class="note">Star counts are editable self-ratings, not certifications. Adjust them to your actual comfort level before sharing.</p>
+      </section>
+
+      <section class="section" id="tools" aria-labelledby="tools-title">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 / Platforms & tools</p>
+            <h2 id="tools-title">Tools I know</h2>
+          </div>
+          <p class="section-intro">Operating systems, security tooling, and creative applications.</p>
+        </div>
+        <div class="grid" aria-label="Operating systems and software tools">
+          <article class="tilt-card tool-card"><div class="card-inner"><div class="card-top"><span class="card-index">OPERATING SYSTEM</span><span class="logo-badge" data-brand="linux"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" loading="lazy"><span class="logo-fallback">LIN</span></span></div><h3>Linux</h3><p>Operating system and command-line environment.</p></div></article>
+          <article class="tilt-card tool-card"><div class="card-inner"><div class="card-top"><span class="card-index">OPERATING SYSTEM</span><span class="logo-badge" data-brand="windows"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg" alt="" loading="lazy"><span class="logo-fallback">WIN</span></span></div><h3>Windows</h3><p>Desktop operating system and application environment.</p></div></article>
+          <article class="tilt-card tool-card"><div class="card-inner"><div class="card-top"><span class="card-index">SECURITY TOOLING</span><span class="logo-badge" data-brand="metasploit"><img src="https://cdn.simpleicons.org/metasploit" alt="" loading="lazy"><span class="logo-fallback">MSF</span></span></div><h3>Metasploit</h3><p>Security testing framework and learning tool.</p></div></article>
+          <article class="tilt-card tool-card"><div class="card-inner"><div class="card-top"><span class="card-index">AUDIO PRODUCTION</span><span class="logo-badge" data-brand="flstudio"><span class="logo-fallback">FL</span></span></div><h3>FL Studio</h3><p>Digital audio workstation for music creation.</p></div></article>
+          <article class="tilt-card tool-card"><div class="card-inner"><div class="card-top"><span class="card-index">PRODUCTIVITY</span><span class="logo-badge" data-brand="libreoffice"><img src="https://cdn.simpleicons.org/libreoffice" alt="" loading="lazy"><span class="logo-fallback">LO</span></span></div><h3>LibreOffice</h3><p>Open-source office and document tools.</p></div></article>
+          <article class="tilt-card tool-card"><div class="card-inner"><div class="card-top"><span class="card-index">IMAGE EDITING</span><span class="logo-badge" data-brand="gimp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gimp/gimp-original.svg" alt="" loading="lazy"><span class="logo-fallback">GIMP</span></span></div><h3>GIMP</h3><p>Raster image editing and creative graphics software.</p></div></article>
+        </div>
       </section>
 
       <section class="section" id="approach" aria-labelledby="approach-title">
         <div class="section-header">
           <div>
-            <p class="section-kicker">03 / How I think</p>
+            <p class="section-kicker">04 / How I think</p>
             <h2 id="approach-title">My engineering approach</h2>
           </div>
           <p class="section-intro">A small set of working principles that connects my technical interests.</p>
@@ -486,13 +554,28 @@
               <p>I enjoy bridging programming languages, translating concepts and designing practical connections between different tools and ecosystems.</p>
             </div>
           </article>
+          <article class="tilt-card approach-card">
+            <div class="card-inner">
+              <div class="card-top"><span class="card-index">FLAXWARE VALUES</span><span class="card-symbol" aria-hidden="true">01</span></div>
+              <h3>Security with the user in mind</h3>
+              <p>FLAXWARE's page says “security first design” and pairs it with useful, open work and care for the people using it. I read that as a practical mindset: consider privacy and risk early, explain trade-offs, and make safer choices usable rather than treating security as a slogan.</p>
+              <a class="card-index" href="https://flaxware.github.io/" target="_blank" rel="noopener noreferrer">BASED ON PUBLISHED PROJECT VALUES ↗</a>
+            </div>
+          </article>
+          <article class="tilt-card approach-card">
+            <div class="card-inner">
+              <div class="card-top"><span class="card-index">CLEAR ENGINEERING</span><span class="card-symbol" aria-hidden="true">02</span></div>
+              <h3>Separate direction from delivery</h3>
+              <p>The FLAX SYSTEM guide explicitly distinguishes architecture plans from shipped features. I value that clarity: communicate what exists, what is planned, and what still needs verification instead of overstating capability.</p>
+            </div>
+          </article>
         </div>
       </section>
 
       <section class="section" id="languages" aria-labelledby="languages-title">
         <div class="section-header">
           <div>
-            <p class="section-kicker">04 / Languages</p>
+            <p class="section-kicker">05 / Languages</p>
             <h2 id="languages-title">Languages I speak</h2>
           </div>
           <p class="section-intro">A compact overview. Update the star values to match your personal proficiency.</p>
@@ -505,6 +588,18 @@
           <article class="tilt-card language-card"><div class="card-inner"><div class="card-top"><span class="card-index">LANGUAGE</span><span class="card-symbol" aria-hidden="true">LU</span></div><h3>Luxembourgish</h3><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
           <article class="tilt-card language-card"><div class="card-inner"><div class="card-top"><span class="card-index">LANGUAGE</span><span class="card-symbol" aria-hidden="true">FR</span></div><h3>French</h3><div class="card-foot"><small>SELF-RATING / 6</small><span class="stars" data-rating="default" aria-label="4 out of 6 stars">★★★★<span class="empty">★★</span></span></div></div></article>
         </div>
+      </section>
+
+      <section class="section" id="certificates" aria-labelledby="certificates-title">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">06 / Credentials</p>
+            <h2 id="certificates-title">Coddy certificates</h2>
+          </div>
+          <p class="section-intro">Add certificate names and their exact public verification URLs here.</p>
+        </div>
+        <div class="grid certificate-grid" id="certificate-list"></div>
+        <p class="note">Replace the sample title and verification URL in the <code>CERTIFICATES</code> array near the end of this file.</p>
       </section>
 
       <section class="contact" aria-labelledby="contact-title">
@@ -526,13 +621,110 @@
   <footer class="footer">
     <div class="footer-inner wrap">
       <p>levkosmin · Developer CV</p>
-      <p>Built as one self-contained HTML file</p>
+      <p>Single-file CV · hosted vector logos</p>
     </div>
   </footer>
 
   <script>
     // Demo self-rating for every card marked "default". Use a value from 0 to 6.
     const STAR_COUNT = 4;
+    const PROFILE = {
+      name: "levkosmin",
+      photoUrl: ""
+    };
+    const CERTIFICATES = [
+      {
+        provider: "Coddy",
+        title: "Add certificate title",
+        verificationUrl: ""
+      }
+    ];
+
+    class Profile {
+      constructor(root, details) {
+        this.root = root;
+        this.details = details;
+      }
+
+      render() {
+        const name = this.details.name.trim() || "Your name";
+        this.root.querySelector("#profile-name").textContent = name;
+        this.root.querySelector("#nav-name").textContent = name;
+        this.root.querySelector("#profile-initials").textContent = name
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((part) => part[0])
+          .join("")
+          .toUpperCase();
+
+        if (!this.details.photoUrl.trim()) return;
+
+        const image = document.createElement("img");
+        image.src = this.details.photoUrl.trim();
+        image.alt = `Profile photo of ${name}`;
+        image.addEventListener("load", () => {
+          this.root.querySelector("#profile-photo").replaceChildren(image);
+        }, { once: true });
+        image.addEventListener("error", () => {
+          image.remove();
+        }, { once: true });
+      }
+    }
+
+    class CertificateList {
+      constructor(root, certificates) {
+        this.root = root;
+        this.certificates = certificates;
+      }
+
+      render() {
+        this.root.replaceChildren();
+        this.certificates.forEach((certificate) => {
+          const card = document.createElement("article");
+          card.className = "tilt-card certificate-card";
+          const inner = document.createElement("div");
+          inner.className = "card-inner";
+          const top = document.createElement("div");
+          top.className = "card-top";
+          const label = document.createElement("span");
+          label.className = "card-index";
+          label.textContent = certificate.provider;
+          const logo = document.createElement("span");
+          logo.className = "logo-badge";
+          logo.dataset.brand = "coddy";
+          logo.setAttribute("aria-hidden", "true");
+          const logoText = document.createElement("span");
+          logoText.className = "logo-fallback";
+          logoText.textContent = "Cd";
+          logo.append(logoText);
+          top.append(label, logo);
+
+          const title = document.createElement("h3");
+          title.textContent = certificate.title;
+          const description = document.createElement("p");
+          description.textContent = "Add the certificate's public verification link to make this credential verifiable.";
+          inner.append(top, title, description);
+
+          if (certificate.verificationUrl.startsWith("https://")) {
+            const link = document.createElement("a");
+            link.className = "card-index";
+            link.href = certificate.verificationUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "VERIFY CERTIFICATE ↗";
+            inner.append(link);
+          } else {
+            const linkPlaceholder = document.createElement("span");
+            linkPlaceholder.className = "card-index";
+            linkPlaceholder.textContent = "PASTE VERIFICATION URL";
+            inner.append(linkPlaceholder);
+          }
+
+          card.append(inner);
+          this.root.append(card);
+        });
+      }
+    }
 
     class StarRating {
       constructor(root, defaultCount) {
@@ -602,7 +794,14 @@
       }
 
       init() {
+        new Profile(this.root, PROFILE).render();
         new StarRating(this.root, STAR_COUNT).render();
+        new CertificateList(this.root.querySelector("#certificate-list"), CERTIFICATES).render();
+        this.root.querySelectorAll(".logo-badge img").forEach((image) => {
+          const showFallback = () => image.remove();
+          image.addEventListener("error", showFallback, { once: true });
+          if (image.complete && image.naturalWidth === 0) showFallback();
+        });
         this.root.querySelectorAll(".tilt-card").forEach((card) => new TiltCard(card));
       }
     }
